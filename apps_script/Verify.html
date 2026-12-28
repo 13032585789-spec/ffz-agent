@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<style>
+  body { font-family: Arial, "PingFang SC", sans-serif; margin: 0; background: #f6f5f1; color: #1d2422; font-size: 14px; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 20px; }
+  .card { background: #fff; border: 1px solid #e2e0d8; border-radius: 10px; padding: 18px; margin-bottom: 14px; }
+  h1 { font-size: 19px; margin: 0 0 4px; } .muted { color: #66706c; font-size: 12px; }
+  label { display: block; font-weight: 600; margin: 12px 0 4px; }
+  select, textarea, input { font: inherit; padding: 6px 8px; border: 1px solid #d9d6cc; border-radius: 6px; width: 100%; box-sizing: border-box; }
+  .q { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; } .q div { font-size: 11px; color: #66706c; text-align: center; }
+  .ev { border-top: 1px solid #e2e0d8; padding: 8px 0; font-size: 13px; } .ev input { width: auto; margin-right: 6px; }
+  button { background: #1f6f4a; color: #fff; border: 0; padding: 10px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+  #msg { margin-left: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">Loading…</div>
+<script>
+  const NAME = <?!= JSON.stringify(candidate).replace(/</g, '\\u003c') ?>;
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function show(d) {
+    if (d.error) { document.getElementById('app').textContent = d.error; return; }
+    const sel = (opts, v, id) => `<select id="${id}">${opts.map((o) => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+    document.getElementById('app').innerHTML = `
+      <div class="card"><h1>${esc(d.name)}</h1><div class="muted">${esc(d.place)} · ${esc(d.type)} · signed in as ${esc(d.user || 'unknown')}</div>
+        <p>${esc(d.summary)}</p><p><b>Still to ask:</b> ${esc(d.stillToAsk)}</p></div>
+      <div class="card">
+        <label>Status</label>${sel(d.statuses, d.status, 'status')}
+        <label>Checklist answers</label>
+        <div class="q">${d.answers.map((a, i) => `<div>Q${i + 1}${sel(d.answerOptions, a, 'q' + i)}</div>`).join('')}</div>
+        <label>What you found (source, who you spoke to, figures)</label><textarea id="note" rows="3"></textarea>
+        <label>Source link (optional)</label><input id="source" placeholder="https://…">
+        <label>Evidence level of your source</label>${sel(['A Official', 'B Media', 'C Claim'], 'A Official', 'level')}
+      </div>
+      <div class="card"><b>Evidence rows</b> <span class="muted">tick the ones you checked against their source</span>
+        ${d.evidence.map((e) => `<div class="ev"><label style="font-weight:400;margin:0"><input type="checkbox" value="${e.row}" ${e.checked === 'Yes' ? 'checked disabled' : ''}>
+          <b>${esc(e.q)}</b> ${esc(e.answer)} · ${esc(e.level)} · ${esc(e.excerpt)} <span class="muted">(${esc(e.by)}, ${esc(e.date)})</span></label></div>`).join('') || '<p class="muted">No evidence rows yet.</p>'}
+      </div>
+      <button id="save">Save</button><span id="msg" class="muted"></span>`;
+    document.getElementById('save').onclick = () => {
+      const p = { name: d.name, status: document.getElementById('status').value,
+        answers: d.answers.map((_, i) => document.getElementById('q' + i).value),
+        note: document.getElementById('note').value.trim(), source: document.getElementById('source').value.trim(),
+        level: document.getElementById('level').value,
+        checkedRows: [...document.querySelectorAll('.ev input:checked:not([disabled])')].map((x) => +x.value) };
+      const changed = p.status !== d.status || p.answers.some((a, i) => a !== d.answers[i]);
+      if (changed && !p.note) { document.getElementById('msg').textContent = 'Please say what you found before changing the status or an answer.'; return; }
+      document.getElementById('msg').textContent = 'Saving…';
+      google.script.run.withSuccessHandler((r) => { document.getElementById('msg').textContent = `Saved: ${r.saved} change(s), ${r.checked} row(s) marked checked. The website updates within a few hours.`; })
+        .withFailureHandler((e) => { document.getElementById('msg').textContent = 'Not saved: ' + e.message + ' (you need edit access to the sheet).'; })
+        .saveReview(p);
+    };
+  }
+  if (!NAME) document.getElementById('app').textContent = 'Open this page from a candidate on the website.';
+  else google.script.run.withSuccessHandler(show).withFailureHandler((e) => (document.getElementById('app').textContent = e.message)).getCandidate(NAME);
+</script>
+</body>
+</html>

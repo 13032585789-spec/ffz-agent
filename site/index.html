@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fossil Free Zones – search progress</title>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div>
+      <div class="org" id="org"></div>
+      <h1 id="title">Fossil Free Zones</h1>
+    </div>
+    <div class="lastrun" id="lastrun"></div>
+  </div>
+  <nav class="wrap" id="tabs">
+    <button data-view="overview" class="on">Overview</button>
+    <button data-view="candidates">Candidates</button>
+    <button data-view="log">Search log</button>
+    <button data-view="method">Method</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="view-overview" class="view on">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="card"><h2>Candidates added per round</h2><div id="chart-rounds"></div></div>
+      <div class="card"><h2>Types of place</h2><div id="chart-types"></div></div>
+    </div>
+    <div class="card"><h2>Closest to fossil free</h2>
+      <p class="muted">Small zones ranked by checklist answers that are No. Every candidate still needs checking with the place itself.</p>
+      <div id="top"></div>
+    </div>
+  </section>
+
+  <section id="view-candidates" class="view">
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search name or place">
+      <select id="f-region"><option value="">All regions</option></select>
+      <select id="f-type"><option value="">All types</option></select>
+      <select id="f-status"><option value="">All statuses</option></select>
+      <select id="f-track"><option value="">Both tracks</option><option>A: small zone</option><option>B: jurisdiction</option></select>
+      <span class="muted" id="count"></span>
+    </div>
+    <div class="tablewrap"><table id="table"><thead><tr>
+      <th data-sort="candidate">Candidate</th><th data-sort="type">Type</th><th data-sort="status">Status</th>
+      <th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Q5</th><th>Q6</th><th>Q7</th>
+      <th data-sort="answered_no">No</th><th data-sort="evidence_rows">Evidence</th><th data-sort="round">Round</th>
+    </tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="view-log" class="view">
+    <div class="card"><h2>Daily runs</h2><div id="runs"></div></div>
+    <div class="card"><h2>Search log</h2><div id="log"></div></div>
+  </section>
+
+  <section id="view-method" class="view">
+    <div class="card prose">
+      <h2>How candidates are found and judged</h2>
+      <p>An agent runs once a day. It plans new web searches across the search categories set by the team, reads the most promising pages, and records each place it finds with the LINGO Zone Checklist: seven questions, each asked for oil, gas and coal.</p>
+      <ol>
+        <li><b>Q1</b> extraction · <b>Q2</b> electricity, counting grid or imported power · <b>Q3</b> heating · <b>Q4</b> fossil appliances · <b>Q5</b> fossil vehicles allowed · <b>Q6</b> cooking · <b>Q7</b> backup such as diesel generators.</li>
+      </ol>
+      <h3>Answers and evidence</h3>
+      <p>Each answer is stored as its own evidence row with the source, a short excerpt and an evidence level:</p>
+      <ul>
+        <li><b>A Official</b> and <b>B Media</b> can support any answer, including No.</li>
+        <li><b>C Claim</b> (promotion, figures missing) supports Partly at most.</li>
+        <li><b>D AI inference</b> can only give “?”. The reasoning is written in the note.</li>
+      </ul>
+      <p>These limits are enforced in code, so the model cannot override them. In China, grid power is mostly coal, so Q2 is No only with off-grid supply, a direct green power line or 100% local renewables with storage; green certificates do not count.</p>
+      <h3>What the agent does not do</h3>
+      <p>It never confirms a zone, changes a status or contacts anyone. Candidates stay “To verify” until a person checks them. Conflicts and suggested exclusions are flagged for review.</p>
+      <h3>Reuse</h3>
+      <p>Regions, languages, search categories and limits live in the Config tab of the team's sheet. The code is open: copy the repository and the sheet template to run the same search for another country.</p>
+    </div>
+  </section>
+</main>
+
+<aside id="detail" class="detail" hidden>
+  <button class="close" id="close" aria-label="Close">×</button>
+  <div id="detail-body"></div>
+</aside>
+
+<footer class="wrap muted" id="foot"></footer>
+<script src="app.js"></script>
+</body>
+</html>
