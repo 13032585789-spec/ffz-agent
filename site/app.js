@@ -21,7 +21,7 @@
   async function load() {
     const [c, e, l, m, r] = await Promise.all([get("candidates", []), get("evidence", []), get("searchlog", []), get("meta", {}), get("runs", [])]);
     D = { candidates: c, evidence: e, searchlog: l, meta: m, runs: r };
-    renderHeader(); renderOverview(); fillFilters(); renderTable(); renderLog();
+    renderHeader(); renderOverview(); fillFilters(); renderTable(); renderLog(); renderMap();
   }
 
   function renderHeader() {
@@ -64,6 +64,8 @@
     opts("#f-region", D.candidates.map((x) => x.region));
     opts("#f-type", D.candidates.map((x) => x.type));
     opts("#f-status", D.candidates.map((x) => x.status));
+    opts("#m-type", D.candidates.map((x) => x.type));
+    opts("#m-status", D.candidates.map((x) => x.status));
   }
 
   function rowHtml(x) {
@@ -113,6 +115,47 @@
     $("#detail").hidden = false;
   }
 
+  const STATUS_COLOR = { "To verify": "#c98a12", Contacted: "#2f62a8", Confirmed: "#1f8a4c", "Not eligible": "#b23a2a" };
+  let map, layer;
+  function renderMap() {
+    if (!window.L) { $("#map").innerHTML = '<p class="muted" style="padding:20px">The map library could not load.</p>'; return; }
+    if (!map) {
+      map = L.map("map", { worldCopyJump: true }).setView([34.5, 104], 4);
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+        maxZoom: 18, subdomains: "abcd",
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      }).addTo(map);
+      layer = L.layerGroup().addTo(map);
+      $("#legend").innerHTML = Object.entries(STATUS_COLOR).map(([k, c]) => `<div><i style="background:${c}"></i>${k}</div>`).join("") +
+        '<div><i class="ring"></i>approximate location</div><div class="muted">Bigger dot = more answers No</div>';
+    }
+    const f = { type: $("#m-type").value, status: $("#m-status").value, track: $("#m-track").value };
+    const rows = D.candidates.filter((x) => Object.entries(f).every(([k, v]) => !v || x[k] === v));
+    layer.clearLayers();
+    let placed = 0, approx = 0;
+    const seen = {};
+    rows.forEach((x) => {
+      if (x.lat == null || x.lng == null) return;
+      placed++;
+      const rough = x.precision === "province" || x.precision === "area";
+      if (rough) approx++;
+      // spread markers that share a point (e.g. several places with only a province)
+      const k = x.lat.toFixed(2) + "," + x.lng.toFixed(2); const n = (seen[k] = (seen[k] || 0) + 1) - 1;
+      const ang = n * 2.4, r = n ? 0.25 + 0.08 * n : 0;
+      const ll = [x.lat + r * Math.sin(ang), x.lng + r * Math.cos(ang)];
+      const color = STATUS_COLOR[x.status] || "#777";
+      const m = L.circleMarker(ll, {
+        radius: 6 + 1.6 * (x.answered_no || 0), color, weight: rough ? 2 : 1, dashArray: rough ? "3 3" : null,
+        fillColor: color, fillOpacity: rough ? 0.15 : 0.7,
+      }).addTo(layer);
+      m.bindPopup(`<b>${esc(x.candidate)}</b><br>${esc(x.place)} · ${esc(x.type)}<br>${statusTag(x.status)} ${x.answered_no}/7 No` +
+        (rough ? '<br><span class="muted">Location approximate</span>' : "") +
+        `<br><a class="btn" href="#" data-open="${x.row}">Details</a>`);
+      m.on("popupopen", (e) => e.popup.getElement().querySelector("[data-open]").addEventListener("click", (ev) => { ev.preventDefault(); openDetail(x.row); }));
+    });
+    $("#m-count").textContent = `${placed} on the map (${approx} approximate)` + (rows.length - placed ? `, ${rows.length - placed} without a location` : "");
+  }
+
   function renderLog() {
     const runs = [...D.runs].reverse();
     $("#runs").innerHTML = runs.length ? `<div class="loglist">${runs.map((r) => `<div class="row"><b>${esc(r.date)}</b> round ${r.round}: ${esc(r.status)} ·
@@ -127,8 +170,10 @@
   document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
     document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.id === "view-" + b.dataset.view));
+    if (b.dataset.view === "map" && map) setTimeout(() => map.invalidateSize(), 50);
   }));
   ["#q", "#f-region", "#f-type", "#f-status", "#f-track"].forEach((s) => $(s).addEventListener("input", renderTable));
+  ["#m-type", "#m-status", "#m-track"].forEach((s) => $(s).addEventListener("input", renderMap));
   document.querySelectorAll("th[data-sort]").forEach((th) => th.addEventListener("click", () => {
     const k = th.dataset.sort; sortDir = sortKey === k ? -sortDir : -1; sortKey = k; renderTable();
   }));

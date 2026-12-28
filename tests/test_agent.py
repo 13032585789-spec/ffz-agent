@@ -136,3 +136,35 @@ def test_paused():
     rep = Run(s, config.load(s), FakeLLM(fake_model), FakeWeb({}, {})).run()
     assert rep.status.startswith("paused")
     assert "Search log" not in s.appended
+
+
+def test_geo(tmp_path):
+    from ffz_agent.geo import Geocoder, province_of
+
+    assert province_of("Haidong, Qinghai") == "qinghai"
+    assert province_of("Xi'an, Shaanxi") == "shaanxi"
+    assert province_of("Taiyuan, Shanxi") == "shanxi"
+    asked = []
+
+    def fetch(q, country):
+        asked.append((q, country))
+        return (28.45, 121.89) if q == "大陈岛" else None
+
+    g = Geocoder(str(tmp_path / "c.json"), fetch=fetch, pause=0)
+    a = g.locate("Dachen Island (大陈岛)", "Taizhou, Zhejiang", "China")
+    assert a == {"lat": 28.45, "lng": 121.89, "precision": "place"} and asked[0] == ("大陈岛", "cn")
+    b = g.locate("Nowhere (无此地)", "Haidong, Qinghai", "China")
+    assert b["precision"] == "province" and b["lat"] == 36.617
+    n = len(asked)
+    g.locate("Dachen Island (大陈岛)", "Taizhou, Zhejiang", "China")
+    assert len(asked) == n  # cached
+    g.save()
+    assert "Dachen Island (大陈岛)|Taizhou, Zhejiang|China" in json.load(open(tmp_path / "c.json"))
+
+
+def test_manual_coordinates():
+    s = load_sheet()
+    s.tabs["Candidates"][0] += ["Lat", "Lng"]
+    s.tabs["Candidates"][1] += ["40.1", "116.2"]
+    c = export.build(s)["candidates"][0]
+    assert (c["lat"], c["lng"], c["precision"]) == (40.1, 116.2, "manual")

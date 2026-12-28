@@ -38,7 +38,11 @@ def main(argv=None) -> int:
         if os.environ.get("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
                 f.write(md + "\n")
-    export.write(export.build(sheet), a.out, report)
+    from .geo import Geocoder
+
+    geo = Geocoder(os.path.join(a.out, "geocache.json"), max_lookups=int(os.environ.get("GEOCODE_MAX", "60")))
+    export.write(export.build(sheet, geo), a.out, report)
+    geo.save()
     print(f"website data written to {a.out}")
     return 0 if report is None or report.status != "partly failed" else 1
 

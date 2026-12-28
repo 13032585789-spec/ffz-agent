@@ -26,7 +26,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 39.904,
+  "lng": 116.407,
+  "precision": "province"
  },
  {
   "row": 3,
@@ -55,7 +58,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 39.125,
+  "lng": 117.19,
+  "precision": "province"
  },
  {
   "row": 4,
@@ -84,7 +90,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 31.23,
+  "lng": 121.473,
+  "precision": "province"
  },
  {
   "row": 5,
@@ -113,7 +122,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 30.274,
+  "lng": 120.155,
+  "precision": "province"
  },
  {
   "row": 6,
@@ -142,7 +154,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 23.129,
+  "lng": 113.264,
+  "precision": "province"
  },
  {
   "row": 7,
@@ -171,7 +186,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 20.044,
+  "lng": 110.199,
+  "precision": "province"
  },
  {
   "row": 8,
@@ -200,7 +218,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 29.652,
+  "lng": 91.117,
+  "precision": "province"
  },
  {
   "row": 9,
@@ -229,7 +250,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 29.563,
+  "lng": 106.551,
+  "precision": "province"
  },
  {
   "row": 10,
@@ -258,7 +282,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 30.593,
+  "lng": 114.305,
+  "precision": "province"
  },
  {
   "row": 11,
@@ -287,7 +314,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 36.617,
+  "lng": 101.778,
+  "precision": "province"
  },
  {
   "row": 12,
@@ -316,7 +346,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 36.617,
+  "lng": 101.778,
+  "precision": "province"
  },
  {
   "row": 13,
@@ -345,7 +378,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 20.044,
+  "lng": 110.199,
+  "precision": "province"
  },
  {
   "row": 14,
@@ -374,7 +410,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 36.617,
+  "lng": 101.778,
+  "precision": "province"
  },
  {
   "row": 15,
@@ -403,7 +442,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 40.842,
+  "lng": 111.749,
+  "precision": "province"
  },
  {
   "row": 16,
@@ -432,7 +474,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 38.487,
+  "lng": 106.231,
+  "precision": "province"
  },
  {
   "row": 17,
@@ -461,7 +506,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 40.842,
+  "lng": 111.749,
+  "precision": "province"
  },
  {
   "row": 18,
@@ -490,7 +538,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 28.682,
+  "lng": 115.858,
+  "precision": "province"
  },
  {
   "row": 19,
@@ -519,7 +570,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 26.074,
+  "lng": 119.296,
+  "precision": "province"
  },
  {
   "row": 20,
@@ -548,7 +602,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 30.274,
+  "lng": 120.155,
+  "precision": "province"
  },
  {
   "row": 21,
@@ -577,7 +634,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 41.805,
+  "lng": 123.431,
+  "precision": "province"
  },
  {
   "row": 22,
@@ -606,7 +666,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 36.617,
+  "lng": 101.778,
+  "precision": "province"
  },
  {
   "row": 23,
@@ -635,7 +698,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 30.593,
+  "lng": 114.305,
+  "precision": "province"
  },
  {
   "row": 24,
@@ -664,7 +730,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 25.038,
+  "lng": 102.718,
+  "precision": "province"
  },
  {
   "row": 25,
@@ -693,7 +762,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 37.87,
+  "lng": 112.549,
+  "precision": "province"
  },
  {
   "row": 26,
@@ -722,7 +794,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 29.652,
+  "lng": 91.117,
+  "precision": "province"
  },
  {
   "row": 27,
@@ -751,7 +826,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 30.274,
+  "lng": 120.155,
+  "precision": "province"
  },
  {
   "row": 28,
@@ -780,7 +858,10 @@
   "added": "2026-12-23",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 39.904,
+  "lng": 116.407,
+  "precision": "province"
  },
  {
   "row": 29,
@@ -809,7 +890,10 @@
   "added": "2026-12-24",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 26.074,
+  "lng": 119.296,
+  "precision": "province"
  },
  {
   "row": 30,
@@ -838,13 +922,16 @@
   "added": "2026-12-24",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 26.074,
+  "lng": 119.296,
+  "precision": "province"
  },
  {
   "row": 31,
   "candidate": "Sanmen Island (三门岛)",
   "place": "Huizhou, Guangdong",
-  "type": "Island villages",
+  "type": "Island",
   "track": "A: small zone",
   "status": "To verify",
   "category": "Fossil independent?",
@@ -867,7 +954,10 @@
   "added": "2026-12-24",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 23.129,
+  "lng": 113.264,
+  "precision": "province"
  },
  {
   "row": 32,
@@ -896,7 +986,10 @@
   "added": "2026-12-24",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 25.038,
+  "lng": 102.718,
+  "precision": "province"
  },
  {
   "row": 33,
@@ -925,7 +1018,10 @@
   "added": "2026-12-24",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 30.274,
+  "lng": 120.155,
+  "precision": "province"
  },
  {
   "row": 34,
@@ -954,7 +1050,10 @@
   "added": "2026-12-24",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 40.842,
+  "lng": 111.749,
+  "precision": "province"
  },
  {
   "row": 35,
@@ -983,7 +1082,10 @@
   "added": "2026-12-24",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 30.573,
+  "lng": 104.066,
+  "precision": "province"
  },
  {
   "row": 36,
@@ -1012,7 +1114,10 @@
   "added": "2026-12-24",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 39.125,
+  "lng": 117.19,
+  "precision": "province"
  },
  {
   "row": 37,
@@ -1041,7 +1146,10 @@
   "added": "2026-12-25",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 29.652,
+  "lng": 91.117,
+  "precision": "province"
  },
  {
   "row": 38,
@@ -1070,7 +1178,10 @@
   "added": "2026-12-25",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 37.87,
+  "lng": 112.549,
+  "precision": "province"
  },
  {
   "row": 39,
@@ -1099,7 +1210,10 @@
   "added": "2026-12-25",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 26.647,
+  "lng": 106.63,
+  "precision": "province"
  },
  {
   "row": 40,
@@ -1128,7 +1242,10 @@
   "added": "2026-12-25",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 34.342,
+  "lng": 108.94,
+  "precision": "province"
  },
  {
   "row": 41,
@@ -1157,7 +1274,10 @@
   "added": "2026-12-25",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 39.904,
+  "lng": 116.407,
+  "precision": "province"
  },
  {
   "row": 42,
@@ -1186,7 +1306,10 @@
   "added": "2026-12-25",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 26.074,
+  "lng": 119.296,
+  "precision": "province"
  },
  {
   "row": 43,
@@ -1215,7 +1338,10 @@
   "added": "2026-12-25",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 22.817,
+  "lng": 108.366,
+  "precision": "province"
  },
  {
   "row": 44,
@@ -1244,7 +1370,10 @@
   "added": "2026-12-25",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 32.06,
+  "lng": 118.797,
+  "precision": "province"
  },
  {
   "row": 45,
@@ -1273,7 +1402,10 @@
   "added": "2026-12-26",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 20.044,
+  "lng": 110.199,
+  "precision": "province"
  },
  {
   "row": 46,
@@ -1302,7 +1434,10 @@
   "added": "2026-12-26",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 38.487,
+  "lng": 106.231,
+  "precision": "province"
  },
  {
   "row": 47,
@@ -1331,7 +1466,10 @@
   "added": "2026-12-26",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 38.487,
+  "lng": 106.231,
+  "precision": "province"
  },
  {
   "row": 48,
@@ -1360,7 +1498,10 @@
   "added": "2026-12-26",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 26.074,
+  "lng": 119.296,
+  "precision": "province"
  },
  {
   "row": 49,
@@ -1389,7 +1530,10 @@
   "added": "2026-12-26",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 39.904,
+  "lng": 116.407,
+  "precision": "province"
  },
  {
   "row": 50,
@@ -1418,7 +1562,10 @@
   "added": "2026-12-26",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 29.652,
+  "lng": 91.117,
+  "precision": "province"
  },
  {
   "row": 51,
@@ -1447,7 +1594,10 @@
   "added": "2026-12-27",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 36.651,
+  "lng": 117.12,
+  "precision": "province"
  },
  {
   "row": 52,
@@ -1476,7 +1626,10 @@
   "added": "2026-12-27",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 29.652,
+  "lng": 91.117,
+  "precision": "province"
  },
  {
   "row": 53,
@@ -1505,7 +1658,10 @@
   "added": "2026-12-27",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 29.652,
+  "lng": 91.117,
+  "precision": "province"
  },
  {
   "row": 54,
@@ -1534,7 +1690,10 @@
   "added": "2026-12-27",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 25.038,
+  "lng": 102.718,
+  "precision": "province"
  },
  {
   "row": 55,
@@ -1563,6 +1722,9 @@
   "added": "2026-12-27",
   "region": "China",
   "evidence_rows": 0,
-  "checked_rows": 0
+  "checked_rows": 0,
+  "lat": 43.826,
+  "lng": 87.617,
+  "precision": "province"
  }
 ]

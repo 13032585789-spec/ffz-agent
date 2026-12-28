@@ -34,7 +34,8 @@ Each new candidate also gets a "Category" evidence row that states what the answ
 | Path | What it is |
 |---|---|
 | `ffz_agent/` | the agent (Python) |
-| `site/` | the website (static HTML, reads `site/data/*.json`) |
+| `site/` | the website (static HTML, reads `site/data/*.json`): overview, map, candidates with evidence, run log, method |
+| `ffz_agent/geo.py` | map coordinates: `Lat`/`Lng` columns in the sheet if filled, else OpenStreetMap lookup (cached in `site/data/geocache.json`), else the province capital, shown as approximate |
 | `apps_script/` | optional verification page for colleagues (Google Apps Script, runs inside the sheet) |
 | `templates/ffz-sheet-template.xlsx` | empty sheet with the tabs, dropdowns, Config and Rules |
 | `.github/workflows/daily.yml` | daily search, then publish |

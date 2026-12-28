@@ -32,7 +32,18 @@ def _cell_link(v: str) -> tuple[str, str]:
     return (m.group(2), m.group(1)) if m else (str(v), "")
 
 
-def build(sheet) -> dict:
+def locate(full, lat_i, lng_i, r, geocoder) -> dict:
+    try:
+        if lat_i is not None and lng_i is not None and full[lat_i] and full[lng_i]:
+            return {"lat": float(full[lat_i]), "lng": float(full[lng_i]), "precision": "manual"}
+    except (ValueError, IndexError):
+        pass
+    if geocoder is None:
+        return {"lat": None, "lng": None, "precision": "unknown"}
+    return geocoder.locate(r[0], r[1], r[17] or "China")
+
+
+def build(sheet, geocoder=None) -> dict:
     cand = sheet.read(TAB_CANDIDATES)
     evid = sheet.read(TAB_EVIDENCE)
     logs = sheet.read(TAB_LOG)
@@ -65,9 +76,13 @@ def build(sheet) -> dict:
         if r[11] == "Yes":
             checked[r[0]] = checked.get(r[0], 0) + 1
 
+    head = [h.strip().lower() for h in (cand[0] if cand else [])]
+    lat_i = head.index("lat") if "lat" in head else None
+    lng_i = head.index("lng") if "lng" in head else None
+
     candidates = []
-    for i, r in enumerate(cand[1:], start=2):
-        r = (r + [""] * 18)[:18]
+    for i, full in enumerate(cand[1:], start=2):
+        r = (full + [""] * 18)[:18]
         if not r[0]:
             continue
         t = norm_type(r[2])
@@ -85,6 +100,7 @@ def build(sheet) -> dict:
             "source1": s1, "url1": lo.get(i) or u1, "source2": s2, "url2": lp.get(i) or u2,
             "round": rnd, "added": round_date.get(rnd, ""), "region": r[17] or "China",
             "evidence_rows": ev_count.get(r[0], 0), "checked_rows": checked.get(r[0], 0),
+            **locate(full, lat_i, lng_i, r, geocoder),
         })
 
     meta = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
