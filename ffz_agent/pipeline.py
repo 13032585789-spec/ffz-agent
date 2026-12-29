@@ -186,6 +186,10 @@ class Run:
             name = c["name_en"].strip() + (f" ({c['name_local'].strip()})" if c.get("name_local") else "")
             judged = [j for j in (self.judge(a, c["_region"]) for a in c.get("answers", [])) if j]
             answers = {k: "?" for k in QKEYS}
+            fuels_no: dict[str, set] = {}
+            for j in judged:
+                if j["answer"] == "No":
+                    fuels_no.setdefault(j["q"], set()).add(j["fuel"])
             for j in judged:  # keep the most fossil-heavy answer per question
                 order = ["?", "No", "Partly", "Yes"]
                 if order.index(j["answer"]) > order.index(answers[j["q"]]):
@@ -200,7 +204,7 @@ class Run:
                                               c["_query"], " ".join(j["notes"])))
             erow.append([name, "Category", "All", "?", "D AI inference", c.get("tentative_category", ""),
                          link_formula(c["_url"], label), "AI agent", self.today, self.round, c["_query"], "No",
-                         rules.category_note(c.get("tentative_category", ""), answers)])
+                         rules.category_note(c.get("tentative_category", ""), answers, fuels_no)])
             self.report.new_candidates.append(name)
         self.sheet.append(TAB_CANDIDATES, crow)
         self.sheet.append(TAB_EVIDENCE, erow)

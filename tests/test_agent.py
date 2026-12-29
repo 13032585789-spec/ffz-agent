@@ -168,3 +168,13 @@ def test_manual_coordinates():
     s.tabs["Candidates"][1] += ["40.1", "116.2"]
     c = export.build(s)["candidates"][0]
     assert (c["lat"], c["lng"], c["precision"]) == (40.1, 116.2, "manual")
+
+
+def test_categories_no_partial():
+    a = {k: "No" for k in ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7"]}
+    assert rules.strongest_supported_category(a) == "FFZ – all fossil fuels"
+    b = dict(a, Q6="Yes")
+    fuels = {k: {"Coal"} for k in a}
+    assert rules.strongest_supported_category(b, fuels) == "FFZ – coal"
+    c = {"Q1": "No"}
+    assert rules.strongest_supported_category(c).startswith("FFZ – no extraction")

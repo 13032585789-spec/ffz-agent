@@ -74,18 +74,30 @@ def china_checks(qkey: str, answer: str, excerpt: str) -> tuple[str, list[str]]:
     return answer, notes
 
 
-def strongest_supported_category(answers: dict[str, str]) -> str:
-    """What the answers alone support (all fuels together)."""
+def strongest_supported_category(answers: dict[str, str], fuels_no: dict[str, set] | None = None) -> str:
+    """What the answers alone support. There are no 'partial' labels: being free of
+    any one fuel for all seven questions, or of extraction, is an FFZ, and the label
+    says what the zone is free of.
+
+    `fuels_no` maps a question to the fuels for which the evidence says No
+    ({"Q2": {"Coal"}, ...}; "All" means every fuel)."""
     vals = [answers.get(k, "?") for k in QKEYS]
     if all(v == "No" for v in vals):
-        return "Fossil Free Zone"
+        return "FFZ \u2013 all fossil fuels"
+    if fuels_no:
+        free = []
+        for fuel in ("Coal", "Oil", "Gas"):
+            if all(fuel in fuels_no.get(k, set()) or "All" in fuels_no.get(k, set()) for k in QKEYS):
+                free.append(fuel.lower())
+        if free:
+            return "FFZ \u2013 " + ", ".join(free)
     if answers.get("Q1") == "No":
-        return "Fossil extraction free (at least for the fuels the source covers)"
+        return "FFZ \u2013 no extraction (of the fuels the source covers)"
     return "Not yet supported by evidence"
 
 
-def category_note(tentative: str, answers: dict[str, str]) -> str:
-    supported = strongest_supported_category(answers)
+def category_note(tentative: str, answers: dict[str, str], fuels_no: dict[str, set] | None = None) -> str:
+    supported = strongest_supported_category(answers, fuels_no)
     n_no = sum(1 for k in QKEYS if answers.get(k) == "No")
     n_unknown = sum(1 for k in QKEYS if answers.get(k, "?") == "?")
     return (f"Rule check: {n_no}/7 answers No, {n_unknown} unknown; "

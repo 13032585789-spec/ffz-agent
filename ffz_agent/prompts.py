@@ -10,9 +10,12 @@ claim; Yes = fossil fuel used; ? = unknown.
 Evidence levels: "A Official" (government document, regulator data, operator's formal report),
 "B Media" (state media, major outlet, industry press reporting facts), "C Claim" (promotion, claim without
 figures: supports Partly at most), "D AI inference" (your own reasoning: answer must be "?").
+A place free of one fuel for all 7 questions is an FFZ for that fuel ("FFZ – coal", "FFZ – gas"); free of all three
+is "FFZ – all fossil fuels"; no extraction of a fuel is "FFZ – no coal extraction" etc. There are no "partial"
+labels: never write "partial". A binding public plan to be fully fossil free before 2035 is "FFZ in Transition".
 Renewable electricity alone does not make an FFZ. Small places (villages, islands, schools, temples, farms,
 guesthouses, single buildings) are the most likely to be fully fossil free; provinces and cities usually
-reach only partial statuses such as "coal extraction free"."""
+reach only "FFZ – no coal extraction"."""
 
 PLAN = BACKGROUND + """
 
@@ -43,7 +46,7 @@ Return JSON:
 {"candidates": [{
   "name_en": "English name", "name_local": "name in the local language (or empty)",
   "place": "county/city, province", "type": "Village|Island|School|Temple|Farm|Guesthouse|Scenic area|Service area|Data centre|Industrial park|Neighbourhood|City|County|Province|...",
-  "tentative_category": "e.g. Fossil Free Zone?, Coal free?, Coal extraction free, FFZ in Transition?",
+  "tentative_category": "e.g. FFZ – all fossil fuels?, FFZ – coal?, FFZ – no coal extraction, FFZ in Transition?",
   "summary": "one line with figures and year",
   "still_to_ask": "what to ask the place first",
   "source_label": "Outlet year, e.g. Xinhua 2026",
