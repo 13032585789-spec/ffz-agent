@@ -22,6 +22,14 @@ def main(argv=None) -> int:
     p.add_argument("--out", default=os.environ.get("SITE_DATA_DIR", "site/data"))
     a = p.parse_args(argv)
 
+    missing = [k for k in ("SHEET_ID", "GOOGLE_SERVICE_ACCOUNT_JSON") if not os.environ.get(k, "").strip()]
+    if missing:
+        print("Setup incomplete: " + ", ".join(missing) + " is empty. Add it under Settings > Secrets and "
+              "variables > Actions (SHEET_ID as a variable, GOOGLE_SERVICE_ACCOUNT_JSON as a secret). See README.")
+        if os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+                f.write("## Setup incomplete\n\nMissing: " + ", ".join(missing) + ". See README, Set up.\n")
+        return 2
     sheet = GoogleSheet(os.environ["SHEET_ID"])
     report = None
     if a.command == "run":
